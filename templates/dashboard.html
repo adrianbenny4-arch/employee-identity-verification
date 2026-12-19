@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+</head>
+
+<body>
+
+    <center>
+
+        <h1>Government Employee Identity Verification</h1>
+        <h2>Dashboard</h2>
+
+        <hr>
+
+        <h3>Welcome to the Dashboard</h3>
+
+        <br>
+
+        <h3>Employee Management</h3>
+        <a href="register.html">Employee Registration</a>
+
+        <br><br>
+
+        <h3>Employee Verification</h3>
+        <a href="#">Verify Employee ID</a>
+
+        <br><br>
+
+        <h3>id Card Scanning</h3>
+        <a href="#">Scan Employee ID</a>
+
+        <br><br>
+
+        <h3>Complaint Registration</h3>
+        <a href="#">Register Complaint</a>
+
+        <br><br>
+
+        <h3>Security</h3>
+        <a href="#">Security Information</a>
+
+        <br><br>
+        <hr>
+
+    <form method="POST" action="">
+        {% csrf_token %}
+        <button type="submit">logout</button>
+    </form>
+
+    </center>
+
+</body>
+</html>
