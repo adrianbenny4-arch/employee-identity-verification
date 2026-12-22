@@ -3,13 +3,14 @@
 <head>
     <title>Employee Registration</title>
 </head>
+<center>
 <body>
 
 <h2>Employee Registration</h2>
 
-<form method="POST" action="">
+<form method="POST" action="{% url 'employee_register' %}">
     {% csrf_token %}
-
+    
     <input type="text" name="employee_name"
            placeholder="Employee Name" required><br><br>
 
@@ -42,4 +43,5 @@
 </form>
 
 </body>
+</center>
 </html>

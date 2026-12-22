@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Dashboard</title>
+</head>
+<center>
+<body>
+
+    <h2>Employee Dashboard</h2>
+
+    <h3>Welcome, Employee!</h3>
+
+    <nav>
+        <a href="{% url 'my_profile' %}>My Profile</a><br><br>
+        <a href="#">Edit Profile</a><br><br>
+        <a href="#">Verification History</a><br><br>
+        <a href="#">Notifications</a><br><br>
+        <a href="{% url 'logout' %}">Logout</a>
+    </nav>
+
+    <hr>
+
+    <h3>Dashboard Overview</h3>
+
+    <p>Employee ID: {{ employee.employee_id }}</p>
+    <p>Name: {{ employee.employee_name }}</p>
+    <p>Department: {{ employee.department }}</p>
+    <p>Designation: {{ employee.designation }}</p>
+
+</body>
+</center>
+</html>

@@ -1,0 +1,32 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Profile</title>
+</head>
+<center>
+<body>
+
+    <h2>My Employee Profile</h2>
+
+    <p>Name: {{ employee.employee_name }}</p>
+
+    <p>Email: {{ employee.email }}</p>
+
+    <p>Phone: {{ employee.phone }}</p>
+
+    <p>Employee ID: {{ employee.employee_id }}</p>
+
+    <p>Department: {{ employee.department }}</p>
+
+    <p>Designation: {{ employee.designation }}</p>
+
+    <p>Office Address: {{ employee.office_address }}</p>
+
+    <a href="{% url 'employee_dashboard' %}">
+        Back to Dashboard
+    </a>
+
+</body>
+</center>
+</html>

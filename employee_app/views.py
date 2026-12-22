@@ -3,8 +3,10 @@ from django.http import HttpResponse
 from django.contrib.auth.models import User
 from django.contrib.auth import logout
 from django.contrib import messages 
+from django.contrib.auth.decorators import login_required
 from .models import employee
-from django.contrib.auth import authenticate, login as auth_login
+from django.contrib.auth import login
+from django.contrib.auth import authenticate, login as auth_login,logout as auth_logout
 
 # Create your views here.
 def print_hello(request):
@@ -63,10 +65,11 @@ def forgot_password(request):
     return render(request, 'forgot_password.html')
 def dashboard(request):
     return render(request, 'dashboard.html')
-def logout_view(request):
+
     if request.method == 'POST':
-        logout(request)
-    return redirect('login')
+        
+        return render(request,'login.html')
+    return render(request,'login.html')
 def employee_register(request):
     if request.method == 'post':
         employee_name = request.POST.get('employee_name')
@@ -78,6 +81,13 @@ def employee_register(request):
         office_address = request.POST.get('office_address')
         password = request.POST.get('password')
         confirm_password = request.POST.get('confirm_password')
+
+        user = User.objects.create_user(
+            username=employee_id,
+            email=email,
+            password=password,
+            first_name=employee_name
+        )
 
         employee.object.create(
             employee_name=employee_name,
@@ -91,4 +101,50 @@ def employee_register(request):
         messages.success(request, "Registration successful!")
         return redirect('login')
     return render(request, 'employee_register.html')
+
+def logout_view(request):
+    if request.method == 'POST':
+        return render(request,'login.html')
+    return render(request,'login.html')
+def employee_dashboard(request):
+    employee = employee.objects.get(
+        employee_id=request.user.username
+    )
+
+    return render(request, 'employee_dashboard.html',
+                  {'employee': employee})
+@login_required(login_url='login')
+def my_profile(request):
+
+    employee = employee.objects.get(
+        employee_id=request.user.username
+    )
+
+    return render(request, 'my_profile.html',
+                  {'employee': employee})
+
+def employee_login(request):
+
+    if request.method == 'POST':
+
+        username = request.POST.get('username')
+        password = request.POST.get('password')
+
+        user = authenticate(
+            request,
+            username=username,
+            password=password
+        )
+
+        if user is not None:
+            login(request, user)
+            return redirect('employee_dashboard')
+
+        else:
+            messages.error(request, "Invalid Employee ID or Password")
+
+    return render(request, 'employee_login.html')
+
+
+
         

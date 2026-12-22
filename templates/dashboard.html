@@ -18,7 +18,7 @@
         <br>
 
         <h3>Employee Management</h3>
-        <a href="register.html">Employee Registration</a>
+        <a href="{% url 'employee_register'%}">Employee Registration</a>
 
         <br><br>
 
@@ -43,10 +43,7 @@
         <br><br>
         <hr>
 
-    <form method="POST" action="">
-        {% csrf_token %}
-        <button type="submit">logout</button>
-    </form>
+    <button><a href="{% url 'logout' %}">Logout</a></button>
 
     </center>
 

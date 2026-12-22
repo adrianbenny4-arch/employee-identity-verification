@@ -25,7 +25,7 @@ urlpatterns = [
     path('', login_view,name="login"),
     path('register/',register),
     path('forgot_password/', forgot_password),
-    path('logout/', logout_view, name='login'),
-    path('employee_register/', employee_register, name='employee_register'),
+    path('logout/', logout_view, name='logout'),
+    
        
 ]
